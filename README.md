@@ -49,7 +49,7 @@ UTA Notify is a full-stack web application for managing transit service disrupti
 
 ```bash
 # Install dependencies
-bun install
+bun install --frozen-lockfile
 
 # Create D1 database and KV namespace
 wrangler d1 create uta-notify-db
