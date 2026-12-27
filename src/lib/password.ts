@@ -13,7 +13,7 @@ const HASH_ALGORITHM = "SHA-256";
 /**
  * Generate a cryptographically secure random salt
  */
-function generateSalt(): Uint8Array {
+function generateSalt(): Uint8Array<ArrayBuffer> {
   return crypto.getRandomValues(new Uint8Array(SALT_LENGTH));
 }
 
@@ -29,7 +29,7 @@ function bufferToHex(buffer: ArrayBuffer): string {
 /**
  * Convert hex string to Uint8Array
  */
-function hexToBuffer(hex: string): Uint8Array {
+function hexToBuffer(hex: string): Uint8Array<ArrayBuffer> {
   const bytes = new Uint8Array(hex.length / 2);
   for (let i = 0; i < hex.length; i += 2) {
     bytes[i / 2] = parseInt(hex.substring(i, i + 2), 16);
@@ -40,7 +40,7 @@ function hexToBuffer(hex: string): Uint8Array {
 /**
  * Derive a key from password and salt using PBKDF2
  */
-async function deriveKey(password: string, salt: Uint8Array): Promise<ArrayBuffer> {
+async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>): Promise<ArrayBuffer> {
   const encoder = new TextEncoder();
   const passwordBuffer = encoder.encode(password);
 
@@ -75,7 +75,7 @@ async function deriveKey(password: string, salt: Uint8Array): Promise<ArrayBuffe
 export async function hashPassword(password: string): Promise<string> {
   const salt = generateSalt();
   const hash = await deriveKey(password, salt);
-  return `${bufferToHex(salt)}:${bufferToHex(hash)}`;
+  return `${bufferToHex(salt.buffer)}:${bufferToHex(hash)}`;
 }
 
 /**

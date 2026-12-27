@@ -105,7 +105,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 720,
     publicMessage: "Due to heavy snowfall across the Wasatch Front, UTA services are experiencing significant delays. TRAX and FrontRunner services are running 15-30 minutes behind schedule. Several bus routes have been rerouted or suspended. Please allow extra travel time and check rideuta.com for updates.",
     internalNotes: "NWS issued winter storm warning. 8-12 inches expected along the Wasatch Front. Coordinating with UDOT on road conditions. All available snow equipment deployed.",
-    tags: '["delay", "weather", "system-wide"]',
+    tags: ["delay", "weather", "system-wide"],
     createdBy: users.operator.id,
     updates: [
       { content: "FrontRunner delays increasing to 20-40 minutes due to switch heater issues at Farmington station.", byUser: users.operator.id, minutesAfterStart: 120 },
@@ -126,7 +126,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 1920, // 32 hours (Fri night to Sun morning)
     publicMessage: "Blue Line TRAX service will be suspended between Sandy Civic Center and Draper Town Center stations from Friday 10 PM to Sunday 6 AM for scheduled track maintenance. Free bus bridges will operate between affected stations.",
     internalNotes: "Track replacement between 10200 S and 12300 S. Bus bridge using 3 buses on 15-min headways. Coordinate with Sandy City PD for traffic control.",
-    tags: '["maintenance", "planned", "bus-bridge"]',
+    tags: ["maintenance", "planned", "bus-bridge"],
     createdBy: users.editor.id,
   },
   {
@@ -141,7 +141,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 180,
     publicMessage: "TRAX Red and Blue Line service is suspended between Millcreek and Murray Central stations due to a vehicle collision at the 3900 South crossing. Bus bridges are being established. No serious injuries reported. Please seek alternate transportation.",
     internalNotes: "Car ran red light at 3900 S crossing. Train 1042 involved. Minor injuries to driver, no passenger injuries. UPD and UTA police on scene. Track inspection required before service can resume.",
-    tags: '["accident", "collision", "suspension"]',
+    tags: ["accident", "collision", "suspension"],
     createdBy: users.operator.id,
     updates: [
       { content: "Bus bridge operational between Millcreek and Murray Central. Buses departing every 10 minutes.", byUser: users.operator.id, minutesAfterStart: 35 },
@@ -161,7 +161,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 90,
     publicMessage: "FrontRunner is experiencing 15-20 minute delays between Ogden and Salt Lake Central due to a mechanical issue with a northbound train. Passengers should expect delays on both northbound and southbound services.",
     internalNotes: "Train 4 reporting brake system warning. Holding at Clearfield for inspection. May need to take out of service. Train 6 can absorb some passengers.",
-    tags: '["delay", "mechanical"]',
+    tags: ["delay", "mechanical"],
     createdBy: users.operator.id,
   },
 
@@ -178,7 +178,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 20160, // 14 days
     publicMessage: "Routes 200, 209, and 213 are detoured between 2100 South and 3300 South on State Street due to road construction. Temporary stops have been placed on Main Street. Please check rideuta.com for updated stop locations.",
     internalNotes: "UDOT State Street Reconstruction Project Phase 2. Expected to last 2 weeks. Temporary stops approved by SLC Transportation. Signage installed at temp stops.",
-    tags: '["detour", "construction"]',
+    tags: ["detour", "construction"],
     createdBy: users.editor.id,
     updates: [
       { content: "Temporary stop signs installed at all relocated stops. Rider information updated on rideuta.com.", byUser: users.editor.id, minutesAfterStart: 180 },
@@ -197,7 +197,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 120,
     publicMessage: "Salt Lake Central Station is temporarily closed due to a police investigation. All TRAX and FrontRunner services are being held or rerouted. Bus routes serving Central Station are using the temporary stop at 200 South. We apologize for the inconvenience.",
     internalNotes: "UTA Police responding to reported suspicious package on platform 2. SLCPD bomb squad en route. Station evacuated. Holding all trains at adjacent stations.",
-    tags: '["security", "station-closure", "police"]',
+    tags: ["security", "station-closure", "police"],
     createdBy: users.operator.id,
     updates: [
       { content: "SLCPD bomb squad on scene. All-clear expected within 1-2 hours. Buses rerouted to 200 S temp stop.", byUser: users.operator.id, minutesAfterStart: 20 },
@@ -217,7 +217,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 150,
     publicMessage: "Green Line TRAX service is experiencing 10-15 minute delays due to a signal malfunction near West Valley Central station. Trains are operating on manual authority through the affected area. Please allow extra travel time.",
     internalNotes: "Signal 42-G showing intermittent failures. Maintainer en route. Trains flagging through on Rule 612. Estimated repair 2 hours.",
-    tags: '["delay", "signal", "equipment"]',
+    tags: ["delay", "signal", "equipment"],
     createdBy: users.operator.id,
     updates: [
       { content: "Signal maintainer on site. Identified faulty relay. Replacement part being retrieved from Murray shop.", byUser: users.operator.id, minutesAfterStart: 45 },
@@ -236,7 +236,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 55,
     publicMessage: "FrontRunner service is temporarily delayed at Provo Station due to a medical emergency. Paramedics are on scene. Southbound trains are holding at Orem. Expect 20-30 minute delays.",
     internalNotes: "Passenger medical emergency on Train 8 at Provo. UTA Police and Provo Fire on scene. Patient being transported to Utah Valley Hospital.",
-    tags: '["delay", "medical", "emergency"]',
+    tags: ["delay", "medical", "emergency"],
     createdBy: users.operator.id,
     updates: [
       { content: "Patient transported. Train cleared for departure. Residual delays of 15-20 minutes expected for next hour.", byUser: users.operator.id, minutesAfterStart: 40 },
@@ -254,7 +254,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 2160, // 36 hours
     publicMessage: "S-Line Streetcar service will operate on a modified weekend schedule with 30-minute headways (instead of 20-minute) from Saturday to Sunday evening for overhead wire maintenance.",
     internalNotes: "OCS maintenance on section between Fairmont and 500 East. Running single-track with extended headways. Planned completion by Sunday 9 PM.",
-    tags: '["maintenance", "planned", "schedule-change"]',
+    tags: ["maintenance", "planned", "schedule-change"],
     createdBy: users.editor.id,
   },
   {
@@ -269,7 +269,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 75,
     publicMessage: "Route 17 service is temporarily disrupted near 600 North and Redwood Road due to a minor traffic accident involving a UTA bus. No passenger injuries reported. The next bus on the route will be approximately 20 minutes delayed.",
     internalNotes: "Bus 1723 rear-ended at intersection. No passenger injuries. 3 passengers transferred to following bus. SLC PD filing report. Bus driveable but must return to garage for inspection per policy.",
-    tags: '["accident", "bus", "minor"]',
+    tags: ["accident", "bus", "minor"],
     createdBy: users.operator.id,
   },
   {
@@ -284,7 +284,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 300,
     publicMessage: "FrontRunner service is operating under speed restrictions between Layton and Ogden due to high wind advisory. Expect 10-15 minute delays on all trains. Wind speeds of 50-60 mph reported in Davis and Weber counties.",
     internalNotes: "NWS High Wind Warning for Davis/Weber Co. Wind gusts to 65 mph. Speed restriction of 40 mph between MP 42 and MP 58. Monitor conditions for possible suspension if gusts exceed 70 mph.",
-    tags: '["delay", "weather", "wind", "speed-restriction"]',
+    tags: ["delay", "weather", "wind", "speed-restriction"],
     createdBy: users.operator.id,
     updates: [
       { content: "Wind gusts peaking at 58 mph. Maintaining speed restrictions. No suspension needed at this time.", byUser: users.operator.id, minutesAfterStart: 120 },
@@ -305,7 +305,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 0, // ongoing
     publicMessage: "Route 2 is detoured between 200 East and 600 East on 400 South due to emergency utility work. Buses are using 500 South as an alternate. Temporary stops are located at 200 East/500 South and 600 East/500 South. Expect 5-10 minute delays.",
     internalNotes: "Dominion Energy emergency gas line repair at 400 S / 400 E. Estimated 5-7 day project. Temp stops approved. Coordinating with SLC for signage.",
-    tags: '["detour", "construction", "utility"]',
+    tags: ["detour", "construction", "utility"],
     createdBy: users.editor.id,
     updates: [
       { content: "Temporary stop signage installed. Route detour information updated on Transit app and rideuta.com.", byUser: users.editor.id, minutesAfterStart: 120 },
@@ -324,7 +324,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 95,
     publicMessage: "Red Line TRAX is experiencing 10-15 minute delays due to a track switch issue at Courthouse Station. Trains are single-tracking through the area. Blue and Green Lines are not affected.",
     internalNotes: "Switch 12-R at Courthouse not responding to signals. Trains routed through crossover. Maintainer dispatched from Murray. Issue is likely a frozen switch motor.",
-    tags: '["delay", "switch-failure", "single-track"]',
+    tags: ["delay", "switch-failure", "single-track"],
     createdBy: users.operator.id,
     updates: [
       { content: "Switch motor replaced. Testing complete. Resuming normal dual-track operations.", byUser: users.operator.id, minutesAfterStart: 80 },
@@ -342,7 +342,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 35,
     publicMessage: "FrontRunner Train 1 is running approximately 12 minutes late between Ogden and Clearfield due to a freight train ahead on shared trackage. Following trains may experience minor delays.",
     internalNotes: "UP freight 7241 running late through FrontRunner corridor. Dispatching coordinating with UP to clear at Clearfield siding. Should be single occurrence.",
-    tags: '["delay", "freight", "minor"]',
+    tags: ["delay", "freight", "minor"],
     createdBy: users.operator.id,
   },
   {
@@ -357,7 +357,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 2880, // 48 hours
     publicMessage: "Red Line platforms at Ballpark and Central Pointe stations will undergo concrete repairs from March 1-2. Service will not be affected but passengers should exercise caution near work areas. Some platform access points may be restricted.",
     internalNotes: "Annual platform inspection identified spalling concrete at Ballpark and Central Pointe. Weekend repair approved. No service impact - work during overnight/low ridership. Contractor: Staker Parson.",
-    tags: '["maintenance", "planned", "station"]',
+    tags: ["maintenance", "planned", "station"],
     createdBy: users.editor.id,
   },
   {
@@ -372,7 +372,7 @@ const incidents: IncidentDef[] = [
     durationMinutes: 0, // ongoing
     publicMessage: "Blue Line TRAX service is suspended between Fashion Place West and Draper Town Center due to a power outage affecting the overhead catenary system. Bus bridges are in operation. Rocky Mountain Power is working to restore power. Updates will be provided as information becomes available.",
     internalNotes: "Substation 7 (Murray) offline. RMP reports transformer failure. ETA for repair unknown. Bus bridge activated with 4 buses. Coordinating with RMP for updates every 30 min.",
-    tags: '["delay", "power-outage", "suspension", "bus-bridge"]',
+    tags: ["delay", "power-outage", "suspension", "bus-bridge"],
     createdBy: users.operator.id,
     updates: [
       { content: "Bus bridge operational with 4 buses running 10-minute frequency between Fashion Place and Draper.", byUser: users.operator.id, minutesAfterStart: 25 },
@@ -473,7 +473,7 @@ for (const inc of incidents) {
   const versionCount = 1 + (inc.updates?.length || 0) + (isResolved ? 1 : 0);
 
   emit(`INSERT INTO incidents (id, incident_number, incident_type, severity, status, title, affected_modes, affected_routes, start_time, estimated_resolution, actual_resolution, internal_notes, public_message, tags, current_version, created_by, created_at, updated_at, resolved_at, archived_at)`);
-  emit(`VALUES ('${id}', ${num}, '${inc.type}', '${inc.severity}', '${inc.status}', '${esc(inc.title)}', '${json(inc.modes)}', '${json(inc.routes)}', '${startTime}', ${estResolution ? `'${estResolution}'` : "NULL"}, ${resolvedAt ? `'${resolvedAt}'` : "NULL"}, '${esc(inc.internalNotes)}', '${esc(inc.publicMessage)}', '${inc.tags}', ${versionCount}, '${inc.createdBy}', '${createdAt}', '${updatedAt}', ${resolvedAt ? `'${resolvedAt}'` : "NULL"}, ${archivedAt ? `'${archivedAt}'` : "NULL"});`);
+  emit(`VALUES ('${id}', ${num}, '${inc.type}', '${inc.severity}', '${inc.status}', '${esc(inc.title)}', '${json(inc.modes)}', '${json(inc.routes)}', '${startTime}', ${estResolution ? `'${estResolution}'` : "NULL"}, ${resolvedAt ? `'${resolvedAt}'` : "NULL"}, '${esc(inc.internalNotes)}', '${esc(inc.publicMessage)}', '${json(inc.tags)}', ${versionCount}, '${inc.createdBy}', '${createdAt}', '${updatedAt}', ${resolvedAt ? `'${resolvedAt}'` : "NULL"}, ${archivedAt ? `'${archivedAt}'` : "NULL"});`);
   emit("");
 
   // Version 1: creation

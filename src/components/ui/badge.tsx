@@ -26,6 +26,7 @@ const badgeVariants = cva(
       },
       delivery: {
         queued: "bg-blue-100 text-blue-800",
+        partial: "bg-amber-100 text-amber-800",
         sending: "bg-amber-100 text-amber-800",
         delivered: "bg-green-100 text-green-800",
         failed: "bg-red-100 text-red-800",
