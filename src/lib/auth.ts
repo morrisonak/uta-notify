@@ -47,7 +47,6 @@ const SESSION_MAX_AGE = 7 * 24 * 60 * 60; // seconds
 function getSessionConfig(): SessionConfig {
   return {
     password: getEnvVar("SESSION_SECRET") || (() => { throw new Error("SESSION_SECRET environment variable is required"); })(),
-    cookieName: "uta_session",
     cookie: {
       httpOnly: true,
       secure: true,
@@ -222,7 +221,7 @@ export async function getCurrentUser(): Promise<SafeUser | null> {
 /**
  * Check if user has required role
  */
-export function hasRole(user: User, requiredRoles: User["role"][]): boolean {
+export function hasRole(user: Pick<User, "role">, requiredRoles: User["role"][]): boolean {
   return requiredRoles.includes(user.role);
 }
 

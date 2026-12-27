@@ -9,6 +9,7 @@
  */
 
 import type { User } from "./auth";
+type PermissionUser = Pick<User, "role" | "permissions">;
 
 // ============================================
 // PERMISSION DEFINITIONS
@@ -178,7 +179,7 @@ export const ROLE_PERMISSIONS: Record<User["role"], Permission[]> = {
 /**
  * Check if a user has a specific permission
  */
-export function hasPermission(user: User | null, permission: Permission): boolean {
+export function hasPermission(user: PermissionUser | null, permission: Permission): boolean {
   if (!user) return false;
 
   // Check role-based permissions
@@ -215,21 +216,21 @@ export function hasPermission(user: User | null, permission: Permission): boolea
 /**
  * Check if a user has ALL of the specified permissions
  */
-export function hasAllPermissions(user: User | null, permissions: Permission[]): boolean {
+export function hasAllPermissions(user: PermissionUser | null, permissions: Permission[]): boolean {
   return permissions.every((p) => hasPermission(user, p));
 }
 
 /**
  * Check if a user has ANY of the specified permissions
  */
-export function hasAnyPermission(user: User | null, permissions: Permission[]): boolean {
+export function hasAnyPermission(user: PermissionUser | null, permissions: Permission[]): boolean {
   return permissions.some((p) => hasPermission(user, p));
 }
 
 /**
  * Get all permissions for a user (including custom overrides)
  */
-export function getUserPermissions(user: User | null): Permission[] {
+export function getUserPermissions(user: PermissionUser | null): Permission[] {
   if (!user) return [];
 
   const rolePermissions = ROLE_PERMISSIONS[user.role] || [];
@@ -305,7 +306,7 @@ export const ROLE_DESCRIPTIONS: Record<User["role"], string> = {
  * Get roles that a user can assign to others
  * Admins can assign any role, others cannot assign roles
  */
-export function getAssignableRoles(user: User | null): User["role"][] {
+export function getAssignableRoles(user: PermissionUser | null): User["role"][] {
   if (!user || !hasPermission(user, "users.manage_roles")) {
     return [];
   }

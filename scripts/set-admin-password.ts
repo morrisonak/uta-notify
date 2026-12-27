@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+export {};
 /**
  * Script to set a password for the admin user
  * Usage: bun scripts/set-admin-password.ts <password>
@@ -9,7 +10,7 @@ const PBKDF2_ITERATIONS = 100000;
 const SALT_LENGTH = 16;
 const HASH_LENGTH = 32;
 
-function generateSalt(): Uint8Array {
+function generateSalt(): Uint8Array<ArrayBuffer> {
   return crypto.getRandomValues(new Uint8Array(SALT_LENGTH));
 }
 
@@ -19,7 +20,7 @@ function bufferToHex(buffer: ArrayBuffer): string {
     .join("");
 }
 
-async function deriveKey(password: string, salt: Uint8Array): Promise<ArrayBuffer> {
+async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>): Promise<ArrayBuffer> {
   const encoder = new TextEncoder();
   const passwordBuffer = encoder.encode(password);
 
@@ -48,7 +49,7 @@ async function deriveKey(password: string, salt: Uint8Array): Promise<ArrayBuffe
 async function hashPassword(password: string): Promise<string> {
   const salt = generateSalt();
   const hash = await deriveKey(password, salt);
-  return `${bufferToHex(salt)}:${bufferToHex(hash)}`;
+  return `${bufferToHex(salt.buffer)}:${bufferToHex(hash)}`;
 }
 
 // Main

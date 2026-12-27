@@ -1,5 +1,10 @@
 import { env } from "cloudflare:workers";
 
+interface AppEnv extends Env {
+  SESSION_SECRET?: string;
+  DELIVERY_QUEUE?: Queue;
+}
+
 /**
  * Cloudflare Workers environment bindings
  * Provides type-safe access to D1, R2, KV, and Queues
@@ -9,8 +14,8 @@ import { env } from "cloudflare:workers";
  * Get the full Cloudflare environment bindings
  * @returns The Cloudflare Env object
  */
-export function getEnv(): Env {
-  return env as Env;
+export function getEnv(): AppEnv {
+  return env as AppEnv;
 }
 
 /**
@@ -79,6 +84,6 @@ export function getExecutionContext(): ExecutionContext | undefined {
  * @param key The environment variable key
  * @returns The value or undefined
  */
-export function getEnvVar<K extends keyof Env>(key: K): Env[K] | undefined {
+export function getEnvVar<K extends keyof AppEnv>(key: K): AppEnv[K] | undefined {
   return getEnv()[key];
 }

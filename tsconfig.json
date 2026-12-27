@@ -5,7 +5,7 @@
     "jsx": "react-jsx",
     "module": "ESNext",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["@cloudflare/workers-types", "./worker-configuration.d.ts", "node", "vite/client"],
+    "types": ["bun", "@cloudflare/workers-types", "./worker-configuration.d.ts", "node", "vite/client"],
 
     /* Bundler mode */
     "moduleResolution": "bundler",

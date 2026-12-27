@@ -36,7 +36,7 @@ import {
   ROLE_DESCRIPTIONS,
   hasPermission,
 } from "../lib/permissions";
-import type { User } from "../lib/auth";
+import type { SafeUser } from "../lib/auth";
 import {
   Button,
   Input,
@@ -86,8 +86,8 @@ function SettingsPage() {
   // User management state
   const [users, setUsers] = useState(usersData.users || []);
   const [showUserModal, setShowUserModal] = useState(false);
-  const [editingUser, setEditingUser] = useState<User | null>(null);
-  const [userForm, setUserForm] = useState({ email: "", name: "", role: "viewer" as User["role"], password: "", confirmPassword: "" });
+  const [editingUser, setEditingUser] = useState<SafeUser | null>(null);
+  const [userForm, setUserForm] = useState({ email: "", name: "", role: "viewer" as SafeUser["role"], password: "", confirmPassword: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
   const [userError, setUserError] = useState<string | null>(null);
@@ -209,7 +209,7 @@ function SettingsPage() {
     }
   };
 
-  const openEditModal = (user: User) => {
+  const openEditModal = (user: SafeUser) => {
     setEditingUser(user);
     setUserForm({ email: user.email, name: user.name, role: user.role, password: "", confirmPassword: "" });
     setUserError(null);
@@ -480,7 +480,7 @@ function SettingsPage() {
                       No users found
                     </div>
                   ) : (
-                    users.map((user: User) => (
+                    users.map((user: SafeUser) => (
                       <div key={user.id} className="flex items-center justify-between p-4">
                         <div className="flex items-center gap-3">
                           <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -592,7 +592,7 @@ function SettingsPage() {
                   <h2 className="font-semibold">Role Descriptions</h2>
                 </div>
                 <div className="p-4 space-y-3">
-                  {(Object.keys(ROLE_LABELS) as User["role"][]).map((role) => (
+                  {(Object.keys(ROLE_LABELS) as SafeUser["role"][]).map((role) => (
                     <div key={role} className="flex items-start gap-3 p-3 rounded-lg bg-muted/50">
                       <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${getRoleBadgeColor(role)}`}>
                         {ROLE_LABELS[role]}
@@ -731,7 +731,7 @@ function SettingsPage() {
                   <label className="block text-sm font-medium mb-1">Role</label>
                   <select
                     value={userForm.role}
-                    onChange={(e) => setUserForm({ ...userForm, role: e.target.value as User["role"] })}
+                    onChange={(e) => setUserForm({ ...userForm, role: e.target.value as SafeUser["role"] })}
                     className="w-full h-10 rounded-lg border bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                   >
                     <option value="viewer">Viewer</option>
@@ -804,7 +804,7 @@ function SettingsPage() {
   );
 }
 
-function getRoleBadgeColor(role: User["role"]): string {
+function getRoleBadgeColor(role: SafeUser["role"]): string {
   switch (role) {
     case "admin":
       return "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400";
